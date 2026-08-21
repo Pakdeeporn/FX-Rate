@@ -19,14 +19,14 @@ namespace FX_Web.Pages.Master
             };
         }
 
-        public IActionResult OnPostDelete()
+        public async Task<IActionResult> OnPostDelete()
         {
             if (!ModelState.IsValid)
             {
                 return RedirectToPage("/Error");
             }
 
-            bool isResult = currencyRepo.DeleteCurrency(Input.Code, 1).Result;
+            bool isResult = await currencyRepo.DeleteCurrency(Input.Code, 1);
 
             if (isResult)
             {

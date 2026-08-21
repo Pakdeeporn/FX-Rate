@@ -35,7 +35,7 @@ namespace FX_Web.Pages.Master
             }
         }
 
-        public IActionResult OnPostSave()
+        public async Task<IActionResult> OnPostSave()
         {
             if (!ModelState.IsValid)
             {
@@ -56,12 +56,12 @@ namespace FX_Web.Pages.Master
             if (Input.Id > 0)
             {
                 //update
-                isResult = _currencyRepo.UpdateCurrency(data).Result;
+                isResult = await _currencyRepo.UpdateCurrency(data);
             }
             else
             {
                 //create
-                isResult = _currencyRepo.InsertCurrency(data).Result;
+                isResult = await _currencyRepo.InsertCurrency(data);
             }
 
             if (isResult)
