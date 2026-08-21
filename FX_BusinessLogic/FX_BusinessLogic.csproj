@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FX_Data\FX_Data.csproj" />
+    <ProjectReference Include="..\FX_Dtos\FX_Dtos.csproj" />
+  </ItemGroup>
+
+</Project>

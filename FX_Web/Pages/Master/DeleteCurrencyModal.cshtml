@@ -1,0 +1,36 @@
+﻿@page
+@model FX_Web.Pages.Master.DeleteCurrencyModalModel
+@{
+    Layout = null;
+}
+<form id="deleteCurrencyForm" method="post" asp-page-handler="Delete">
+    <div class="modal-header">
+        <h5 class="modal-title" id="deleteCurrencyModalLabel">
+            <i class="bi bi-cash-coin me-1"></i>
+            Delete Currency
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body p-4">
+        <input type="hidden" asp-for="Input.Id" />
+        <input type="hidden" asp-for="Input.Code" />
+        <input type="hidden" asp-for="Input.Name" />
+
+        <div class="row">
+            <div class="col-12 col-md-12">
+                <label>
+                    Do you confirm delete Currency <b>
+                    @Model.Input.Code @(string.IsNullOrEmpty(Model.Input.Name) ? "" : $"({Model.Input.Name})")
+            </b></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash me-1"></i> Delete
+        </button>
+    </div>
+</form>

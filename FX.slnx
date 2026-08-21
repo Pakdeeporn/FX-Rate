@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="FX_BusinessLogic/FX_BusinessLogic.csproj" />
+  <Project Path="FX_Data/FX_Data.csproj" />
+  <Project Path="FX_Dtos/FX_Dtos.csproj" />
+  <Project Path="FX_Service/FX_Services.csproj" />
+  <Project Path="FX_Web/FX_Web.csproj" />
+</Solution>

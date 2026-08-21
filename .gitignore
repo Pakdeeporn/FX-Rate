@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.vsidx
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

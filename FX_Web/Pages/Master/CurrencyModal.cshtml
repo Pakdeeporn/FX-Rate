@@ -1,0 +1,52 @@
+﻿@page 
+@model FX_Web.Pages.Master.CurrencyModalModel
+@{
+    Layout = null;
+    bool isEdit = Model.Input.Id > 0;
+}
+
+<form id="currencyForm" method="post" asp-page-handler="Save">
+    <div class="modal-header">
+        <h5 class="modal-title" id="currencyModalLabel">
+            <i class="bi bi-cash-coin me-1"></i>
+            @(isEdit ? "Edit Currency" : "Add Currency")
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+
+    <div class="modal-body p-4">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="row">
+            <!-- Currency Code -->
+            <div class="col-12 col-md-12">
+                <label asp-for="Input.Code" class="form-label fw-bold">Currency code <span class="text-danger">*</span></label>
+                <input asp-for="Input.Code" class="form-control" placeholder="e.g. USD" minlength="3" maxlength="3" required readonly="@(Model.Input.Id > 0)" />
+                <span asp-validation-for="Input.Code" class="text-danger small"></span>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <!-- Currency Name -->
+            <div class="col-12 col-md-12">
+                <label asp-for="Input.Name" class="form-label fw-bold">Currency name</label>
+                <input asp-for="Input.Name" class="form-control" placeholder="e.g. US Dollar" maxlength="200" />
+            </div>
+        </div>
+        <div class="row mt-2">
+            <!-- Status Active Checkbox -->
+            <div class="col-12 pt-2">
+                <label asp-for="Input.IsActive" class="form-check-label fw-bold">Status</label><br>
+                <label class="form-check-label fw-bold" for="statusActiveCheck">Active</label>
+                <input class="form-check-input" type="checkbox" asp-for="Input.IsActive" id="statusActiveCheck" />
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-footer bg-light">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save me-1"></i> Save
+        </button>
+    </div>
+</form>

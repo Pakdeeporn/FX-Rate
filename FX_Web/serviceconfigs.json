@@ -1,0 +1,13 @@
+{
+  "Frankfurter": {
+    "Endpoint": "https://api.frankfurter.dev/v1/",
+    "Method": {
+      "GetLatestPerTHB": "latest?base=THB",
+      "GetLatestPerTHBByCurrency": "latest?base=THB&symbols={0}", //USD,EUR,JPY
+      "GetAllCurrency": "currencies",
+      "GetLatestCurrencyByDate": "{0}?base=THB&symbols={1}", //2026-07-01, USD
+      "GetLatestCurrencyBetweenDateBySymbol": "{0}..{1}?base=THB&symbols={2}", //2026-07-08, 2026-07-15, USD
+      "GetLatestCurrencyBetweenDateAll": "{0}..{1}?base=THB" //2026-07-08, 2026-07-15
+    }
+  }
+}
