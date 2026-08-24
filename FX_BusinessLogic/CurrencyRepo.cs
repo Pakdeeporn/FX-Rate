@@ -16,7 +16,8 @@ namespace FX_BusinessLogic
             {
                 query = query.Where(i => i.CurrencyCode.ToUpper().Contains(search.SearchTerm.ToUpper()) || 
                                          (i.CurrencyName ?? "").ToUpper().Contains(search.SearchTerm.ToUpper()));
-            } else if (search.SelectedStatus != null) 
+            } 
+            if (search.SelectedStatus != null) 
             {
                 query = query.Where(i => i.IsActive.Equals(search.SelectedStatus));
             }
